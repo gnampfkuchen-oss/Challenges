@@ -1,0 +1,18 @@
+--------------------------------------------------------------------------------
+
+Command-Line:
+ - /home/jurek/.mcreator/gradle/jdks/eclipse_adoptium-21-amd64-linux.2/bin/java
+ - -jar
+ - /home/jurek/.mcreator/gradle/caches/modules-2/files-2.1/net.minecraftforge/mergetool/1.1.7/3d41564f78f123d64573cae7948014baf3aaba3f/mergetool-1.1.7-fatjar.jar
+ - --strip
+ - --input
+ - /home/jurek/.mcreator/gradle/caches/neoformruntime/intermediate_results/rename_3863ee0fd8024518f5558ff7bef705f950aa8b62_output.jar
+ - --output
+ - ./output.jar
+ - --data
+ - sas/forge.sas
+--------------------------------------------------------------------------------
+
+Input:  /home/jurek/.mcreator/gradle/caches/neoformruntime/intermediate_results/rename_3863ee0fd8024518f5558ff7bef705f950aa8b62_output.jar
+Output: /home/jurek/MCreatorWorkspaces/challenges/build/tmp/neoformruntime/20260819-181121_stripSideAnnotations/./output.jar
+Data:   /home/jurek/MCreatorWorkspaces/challenges/build/tmp/neoformruntime/20260819-181121_stripSideAnnotations/sas/forge.sas

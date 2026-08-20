@@ -1,0 +1,10 @@
+{
+  "_fv": 89,
+  "_type": "command",
+  "definition": {
+    "commandName": "timer",
+    "type": "STANDARD",
+    "permissionLevel": "4",
+    "argsxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"args_start\" deletable=\"false\" x=\"220\" y=\"138\"><next><block type=\"literal\"><field name=\"name\">resume</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">TimerResume</field></block></statement><next><block type=\"literal\"><field name=\"name\">stop</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">TimerStop</field></block></statement><next><block type=\"literal\"><field name=\"name\">reset</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">TimerReset</field></block></statement></block></next></block></next></block></next></block></xml>"
+  }
+}

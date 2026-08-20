@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "challenges",
+  "version": "1.0.0",
+  "name": "Challenges",
+  "description": "Adds Some Challenges",
+  "authors": [
+    "Jurek Bach"
+  ],
+  "contact": {
+    "homepage": "https://mcreator.net",
+    "sources": ""
+  },
+  "license": "Not specified",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "jurek.bach.challenges.ChallengesMod"
+    ],
+    "client": [
+      "jurek.bach.challenges.ChallengesModClient"
+    ]
+  },
+  "mixins": [
+    "challenges.mixins.json"
+  ],
+  "accessWidener": "META-INF/challenges.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:wildflowers": 1,
+      "minecraft:birch_log": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:white_wool": 1,
+      "minecraft:mutton": 4,
+      "minecraft:gray_wool": 1
+    },
+    "minecraft:used": {
+      "minecraft:porkchop": 2,
+      "minecraft:mutton": 1
+    },
+    "minecraft:killed": {
+      "minecraft:sheep": 2
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 3902,
+      "minecraft:walk_one_cm": 6910,
+      "minecraft:leave_game": 2,
+      "minecraft:mob_kills": 2,
+      "minecraft:damage_taken": 50,
+      "minecraft:play_time": 1951,
+      "minecraft:damage_dealt": 160,
+      "minecraft:jump": 66,
+      "minecraft:time_since_death": 1951,
+      "minecraft:sprint_one_cm": 7789,
+      "minecraft:fall_one_cm": 3450,
+      "minecraft:total_world_time": 1981,
+      "minecraft:fly_one_cm": 13877
+    }
+  },
+  "DataVersion": 4790
+}

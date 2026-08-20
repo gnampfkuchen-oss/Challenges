@@ -1,0 +1,229 @@
+{
+  "mod_elements": [
+    {
+      "name": "TimerOnTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_on_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/jurek/bach/challenges/procedures/TimerOnTickUpdateProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerReturnTime",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_return_time",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/jurek/bach/challenges/procedures/TimerReturnTimeProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerResume",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_resume",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/jurek/bach/challenges/procedures/TimerResumeProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerStop",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_stop",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/jurek/bach/challenges/procedures/TimerStopProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "MainOverlay",
+      "type": "overlay",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "main_overlay",
+      "metadata": {
+        "files": [
+          "src/main/java/jurek/bach/challenges/client/screens/MainOverlayOverlay.java"
+        ]
+      }
+    },
+    {
+      "name": "TimerCommands",
+      "type": "command",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_commands",
+      "metadata": {
+        "files": [
+          "src/main/java/jurek/bach/challenges/command/TimerCommandsCommand.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerReset",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_reset",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/jurek/bach/challenges/procedures/TimerResetProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    }
+  ],
+  "variable_elements": [
+    {
+      "name": "timer_ticks",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_seconds",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_minutes",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_houres",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_days",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_years",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_on",
+      "type": "logic",
+      "scope": "map",
+      "value": "false"
+    }
+  ],
+  "sound_elements": [],
+  "tag_elements": {},
+  "tab_element_order": {},
+  "language_map": {
+    "en_us": {}
+  },
+  "metadata": {
+    "files": [
+      "src/main/java/jurek/bach/challenges/init/ChallengesModCommands.java",
+      "src/main/java/jurek/bach/challenges/init/ChallengesModOverlays.java",
+      "src/main/java/jurek/bach/challenges/init/ChallengesModProcedures.java",
+      "src/main/java/jurek/bach/challenges/mixin/PlayerMixin.java",
+      "src/main/java/jurek/bach/challenges/ChallengesModClient.java",
+      "src/main/java/jurek/bach/challenges/event/BlockEvents.java",
+      "src/main/java/jurek/bach/challenges/event/LivingEntityEvents.java",
+      "src/main/java/jurek/bach/challenges/ChallengesMod.java",
+      "src/main/resources/META-INF/challenges.classtweaker",
+      "src/main/java/jurek/bach/challenges/mixin/BlockItemMixin.java",
+      "src/main/java/jurek/bach/challenges/event/ItemEvents.java",
+      "src/main/java/jurek/bach/challenges/event/PlayerEvents.java",
+      "src/main/java/jurek/bach/challenges/network/NbtArrayLists.java",
+      "src/main/java/jurek/bach/challenges/mixin/BoneMealItemMixin.java",
+      "src/main/java/jurek/bach/challenges/network/ChallengesModVariables.java",
+      "src/main/java/jurek/bach/challenges/mixin/CommandsMixin.java",
+      "src/main/java/jurek/bach/challenges/mixin/ItemStackMixin.java",
+      "src/main/resources/challenges.mixins.json",
+      "src/main/resources/fabric.mod.json",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/jurek/bach/challenges/mixin/ExperienceOrbMixin.java",
+      "src/main/java/jurek/bach/challenges/mixin/LivingEntityMixin.java",
+      "src/main/java/jurek/bach/challenges/event/MiscEvents.java"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": [
+      {
+        "name": "Timer",
+        "children": []
+      }
+    ]
+  },
+  "workspaceSettings": {
+    "modid": "challenges",
+    "modName": "Challenges",
+    "version": "1.0.0",
+    "description": "Adds Some Challenges",
+    "author": "Jurek Bach",
+    "websiteURL": "https://mcreator.net",
+    "license": "Not specified",
+    "serverSideOnly": false,
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "forge-1.20.1",
+    "credits": "Created using mod maker MCreator - https://mcreator.net/about",
+    "modElementsPackage": "jurek.bach.challenges"
+  },
+  "mcreatorVersion": 202600230420
+}

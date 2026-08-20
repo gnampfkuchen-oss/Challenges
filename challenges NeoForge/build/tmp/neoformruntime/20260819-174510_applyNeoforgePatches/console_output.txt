@@ -1,0 +1,30 @@
+--------------------------------------------------------------------------------
+
+Command-Line:
+ - /home/jurek/Dokumente/MCreator/MCreator.2026.2.Linux.64bit/MCreator20262/jdk/bin/java
+ - --sun-misc-unsafe-memory-access=allow
+ - -jar
+ - /home/jurek/.mcreator/gradle/caches/modules-2/files-2.1/io.codechicken/DiffPatch/2.0.0.36/5b32f9baa0c0371c0dc80a3b88794960af0c6b44/DiffPatch-2.0.0.36-all.jar
+ - /home/jurek/.mcreator/gradle/caches/neoformruntime/intermediate_results/patch_7cca7ac3e9a341b2aa0b487d23b319d941284179_output.zip
+ - /home/jurek/.mcreator/gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.71/a0e49cc3644fb8a24149979a374b63e668052a43/neoforge-26.1.2.71-userdev.jar
+ - --prefix
+ - patches/
+ - --patch
+ - --archive
+ - ZIP
+ - --output
+ - ./output.zip
+ - --log-level
+ - WARN
+ - --mode
+ - OFFSET
+ - --archive-rejects
+ - ZIP
+ - --reject
+ - ./outputRejects.zip
+ - --base-path-prefix
+ - a/
+ - --modified-path-prefix
+ - b/
+--------------------------------------------------------------------------------
+

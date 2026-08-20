@@ -1,0 +1,194 @@
+{
+  "mod_elements": [
+    {
+      "name": "TimerOnTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_on_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/challenges/procedures/TimerOnTickUpdateProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerReturnTime",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_return_time",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/mcreator/challenges/procedures/TimerReturnTimeProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerResume",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_resume",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/challenges/procedures/TimerResumeProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "TimerStop",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "timer_stop",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/challenges/procedures/TimerStopProcedure.java"
+        ]
+      },
+      "path": "~/Timer"
+    },
+    {
+      "name": "MainOverlay",
+      "type": "overlay",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "main_overlay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/challenges/client/screens/MainOverlayOverlay.java"
+        ]
+      }
+    }
+  ],
+  "variable_elements": [
+    {
+      "name": "timer_ticks",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_seconds",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_minutes",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_houres",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_days",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_years",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "timer_on",
+      "type": "logic",
+      "scope": "map",
+      "value": "false"
+    }
+  ],
+  "sound_elements": [],
+  "tag_elements": {},
+  "tab_element_order": {},
+  "language_map": {
+    "en_us": {}
+  },
+  "metadata": {
+    "files": [
+      "src/main/java/net/mcreator/challenges/init/ChallengesModOverlays.java",
+      "src/main/java/net/mcreator/challenges/init/ChallengesModProcedures.java",
+      "src/main/java/net/mcreator/challenges/network/NbtArrayLists.java",
+      "src/main/java/net/mcreator/challenges/event/ItemEvents.java",
+      "src/main/resources/META-INF/challenges.classtweaker",
+      "src/main/java/net/mcreator/challenges/mixin/BlockItemMixin.java",
+      "src/main/java/net/mcreator/challenges/ChallengesModClient.java",
+      "src/main/java/net/mcreator/challenges/mixin/PlayerMixin.java",
+      "src/main/java/net/mcreator/challenges/mixin/CommandsMixin.java",
+      "src/main/java/net/mcreator/challenges/event/LivingEntityEvents.java",
+      "src/main/java/net/mcreator/challenges/network/ChallengesModVariables.java",
+      "src/main/java/net/mcreator/challenges/mixin/ItemStackMixin.java",
+      "src/main/java/net/mcreator/challenges/event/PlayerEvents.java",
+      "src/main/java/net/mcreator/challenges/event/BlockEvents.java",
+      "src/main/java/net/mcreator/challenges/mixin/BoneMealItemMixin.java",
+      "src/main/java/net/mcreator/challenges/event/MiscEvents.java",
+      "src/main/resources/challenges.mixins.json",
+      "src/main/resources/fabric.mod.json",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/challenges/ChallengesMod.java",
+      "src/main/java/net/mcreator/challenges/mixin/LivingEntityMixin.java",
+      "src/main/java/net/mcreator/challenges/mixin/ExperienceOrbMixin.java"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": [
+      {
+        "name": "Timer",
+        "children": []
+      }
+    ]
+  },
+  "workspaceSettings": {
+    "modid": "challenges",
+    "modName": "Challenges",
+    "version": "1.0.0",
+    "author": "MCreator",
+    "websiteURL": "https://mcreator.net",
+    "license": "Not specified",
+    "serverSideOnly": false,
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "fabric-26.1.2",
+    "modElementsPackage": "net.mcreator.challenges"
+  },
+  "mcreatorVersion": 202600230420
+}

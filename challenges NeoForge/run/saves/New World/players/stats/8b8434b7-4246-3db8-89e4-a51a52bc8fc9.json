@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 1494,
+      "minecraft:walk_one_cm": 8616,
+      "minecraft:leave_game": 1,
+      "minecraft:mob_kills": 3,
+      "minecraft:damage_taken": 20,
+      "minecraft:play_time": 1494,
+      "minecraft:damage_dealt": 300,
+      "minecraft:jump": 46,
+      "minecraft:time_since_death": 1494,
+      "minecraft:sprint_one_cm": 140,
+      "minecraft:fall_one_cm": 2275,
+      "minecraft:total_world_time": 1507,
+      "minecraft:fly_one_cm": 407
+    },
+    "minecraft:killed": {
+      "minecraft:pig": 3
+    },
+    "minecraft:used": {
+      "minecraft:birch_log": 1
+    },
+    "minecraft:mined": {
+      "minecraft:short_grass": 2,
+      "minecraft:bush": 2,
+      "minecraft:birch_log": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:porkchop": 6,
+      "minecraft:birch_log": 1,
+      "minecraft:wheat_seeds": 1
+    }
+  },
+  "DataVersion": 4790
+}

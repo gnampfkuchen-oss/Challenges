@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "jurek.bach.challenges.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "refmap": "challenges.refmap.json",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ItemStackMixin",
+    "BlockItemMixin",
+    "BoneMealItemMixin",
+    "CommandsMixin",
+    "ExperienceOrbMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

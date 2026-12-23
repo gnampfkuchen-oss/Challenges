@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "challenges",
+	"version": "${version}",
+	"name": "Challenges",
+	"description": "Individuell schaltbare Challenges, beginnend mit BastiGHG's All & Only Mob Drops.",
+	"authors": [
+		"Jurek Bach"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/challenges/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"jurek.bach.Challenges"
+		],
+		"client": [
+			"jurek.bach.client.ChallengesClient"
+		]
+	},
+	"mixins": [
+		"challenges.mixins.json",
+		{
+			"config": "challenges.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

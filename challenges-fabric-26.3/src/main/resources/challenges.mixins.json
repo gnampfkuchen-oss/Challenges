@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "jurek.bach.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockDropsMixin",
+		"PlacedBlockMixin",
+		"LootTableMixin",
+		"EntityDropMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

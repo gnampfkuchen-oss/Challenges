@@ -1,2 +1,0 @@
-/timer resume
-/timer stop

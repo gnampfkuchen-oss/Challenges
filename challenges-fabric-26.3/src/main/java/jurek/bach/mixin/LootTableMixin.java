@@ -1,6 +1,7 @@
 package jurek.bach.mixin;
 
 import jurek.bach.challenge.PlacedBlocks;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.context.ContextKeySet;
@@ -18,11 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.function.Consumer;
 
 /**
- * Allow only mob loot from the current target or already completed mobs, plus loot from
- * player-placed blocks. Nested loot tables (e.g. {@code minecraft:gameplay/fishing/fish}
- * referenced by guardian loot tables) inherit the parent's permission, so no required drop
- * can be lost to a differing parameter set. Chests, fishing rods, bartering, archaeology,
- * villager trades, etc. drop nothing.
+ * Gate loot rolls according to the active challenge(s):
+ * <ul>
+ *   <li>{@code All & Only Chests}: only loot from generated structure chests whose loot table is
+ *       the current target or already completed (once per chest position). All other sources —
+ *       blocks, mobs, fishing, bartering, archaeology, villager trades — drop nothing.</li>
+ *   <li>{@code All & Only Mob Drops}: only mob loot from the current target or already completed
+ *       mobs, plus loot from player-placed blocks.</li>
+ * </ul>
+ * Nested loot tables inherit the parent's permission, so no required drop can be lost to a
+ * differing parameter set. When both challenges are enabled, the stricter chest rules apply.
  */
 @Mixin(LootTable.class)
 public abstract class LootTableMixin {
@@ -31,10 +37,20 @@ public abstract class LootTableMixin {
 	@Inject(method = "getRandomItemsRaw(Lnet/minecraft/world/level/storage/loot/LootContext;Ljava/util/function/Consumer;)V",
 			at = @At("HEAD"), cancellable = true)
 	private void challenges$gateLoot(LootContext context, Consumer<ItemStack> consumer, CallbackInfo ci) {
-		if (!AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled() || isNestedLootRoll()) {
+		boolean chests = AllAndOnlyChestsChallenge.INSTANCE.isEnabled();
+		boolean mobs = AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled();
+		if ((!chests && !mobs) || isNestedLootRoll()) {
 			return;
 		}
 		ContextKeySet paramSet = ((LootTable) (Object) this).getParamSet();
+		if (chests) {
+			if (paramSet == LootContextParamSets.CHEST
+					&& AllAndOnlyChestsChallenge.INSTANCE.isChestLootAllowed(context)) {
+				return;
+			}
+			ci.cancel();
+			return;
+		}
 		if (paramSet == LootContextParamSets.ENTITY
 				|| paramSet == LootContextParamSets.SHEARING
 				|| paramSet == LootContextParamSets.GIFT

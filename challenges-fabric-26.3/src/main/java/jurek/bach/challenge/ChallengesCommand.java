@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import jurek.bach.network.ChallengeMenuPayload;
 import jurek.bach.network.ChallengeNetworking;
@@ -26,6 +27,8 @@ public final class ChallengesCommand {
 			SharedSuggestionProvider.suggest(ChallengeRegistry.all().stream().map(Challenge::id), builder);
 	private static final SuggestionProvider<CommandSourceStack> MOB_IDS = (context, builder) ->
 			SharedSuggestionProvider.suggest(AllAndOnlyMobDropsChallenge.INSTANCE.mobDrops().keySet(), builder);
+	private static final SuggestionProvider<CommandSourceStack> TABLE_IDS = (context, builder) ->
+			SharedSuggestionProvider.suggest(AllAndOnlyChestsChallenge.INSTANCE.chestLoot().keySet(), builder);
 
 	private ChallengesCommand() {
 	}
@@ -70,7 +73,11 @@ public final class ChallengesCommand {
 				.then(Commands.literal("status")
 						.executes(cmd -> {
 							cmd.getSource().sendSuccess(
-									() -> AllAndOnlyMobDropsChallenge.INSTANCE.statusComponent(), false);
+									() -> Component.literal("[All & Only Mob Drops] ")
+											.append(AllAndOnlyMobDropsChallenge.INSTANCE.statusComponent()), false);
+							cmd.getSource().sendSuccess(
+									() -> Component.literal("[All & Only Chests] ")
+											.append(AllAndOnlyChestsChallenge.INSTANCE.statusComponent()), false);
 							return 1;
 						}))
 				.then(Commands.literal("mob")
@@ -103,14 +110,71 @@ public final class ChallengesCommand {
 											() -> Component.literal("Challenge-Fortschritt zurückgesetzt."), false);
 									return 1;
 								})))
+				.then(Commands.literal("chest")
+						.then(Commands.literal("select")
+								.then(Commands.argument("table", StringArgumentType.greedyString())
+										.suggests(TABLE_IDS)
+										.executes(cmd -> {
+											CommandSourceStack source = cmd.getSource();
+											String input = StringArgumentType.getString(cmd, "table").trim();
+											String table = resolveTable(input);
+											if (table == null) {
+												source.sendFailure(Component.literal("Unbekannte Kisten-Loot-Tabelle: " + input));
+												return 0;
+											}
+											AllAndOnlyChestsChallenge.INSTANCE.selectTable(table);
+											source.sendSuccess(
+													() -> AllAndOnlyChestsChallenge.INSTANCE.statusComponent(), false);
+											return 1;
+										})))
+						.then(Commands.literal("skip")
+								.executes(cmd -> {
+									AllAndOnlyChestsChallenge.INSTANCE.skipTable();
+									cmd.getSource().sendSuccess(
+											() -> AllAndOnlyChestsChallenge.INSTANCE.statusComponent(), false);
+									return 1;
+								}))
+						.then(Commands.literal("reset")
+								.executes(cmd -> {
+									AllAndOnlyChestsChallenge.INSTANCE.resetProgress();
+									cmd.getSource().sendSuccess(
+											() -> Component.literal("Kisten-Challenge-Fortschritt zurückgesetzt."), false);
+									return 1;
+								})))
 				.then(Commands.literal("reload")
 						.executes(cmd -> {
 							ChallengeConfig.reload();
 							AllAndOnlyMobDropsChallenge.INSTANCE.init(cmd.getSource().getServer());
+							AllAndOnlyChestsChallenge.INSTANCE.init(cmd.getSource().getServer());
 							ChallengeNetworking.sendState(cmd.getSource().getServer());
 							cmd.getSource().sendSuccess(() -> Component.literal("Challenges-Config neu geladen."), false);
 							return 1;
 						})));
+	}
+
+	/** Accepts full ids, short ids (with or without namespace) or a unique table suffix. */
+	private static String resolveTable(String input) {
+		AllAndOnlyChestsChallenge challenge = AllAndOnlyChestsChallenge.INSTANCE;
+		if (challenge.isKnownTable(input)) {
+			return input;
+		}
+		if (!input.contains(":")) {
+			for (String prefix : List.of("minecraft:chests/", "chests/", "minecraft:")) {
+				if (challenge.isKnownTable(prefix + input)) {
+					return prefix + input;
+				}
+			}
+		}
+		String match = null;
+		for (String table : challenge.chestLoot().keySet()) {
+			if (table.equals(input) || table.endsWith("/" + input) || table.endsWith(":" + input)) {
+				if (match != null) {
+					return null;
+				}
+				match = table;
+			}
+		}
+		return match;
 	}
 
 	private static int toggle(CommandSourceStack source, String id, boolean enabled) {

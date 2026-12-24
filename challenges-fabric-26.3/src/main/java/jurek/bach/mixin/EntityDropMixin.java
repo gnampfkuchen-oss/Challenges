@@ -1,6 +1,7 @@
 package jurek.bach.mixin;
 
 import jurek.bach.challenge.PlacedBlocks;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -27,6 +28,11 @@ public abstract class EntityDropMixin {
 		}
 		if ((Object) this instanceof Player) {
 			// Dropping/throwing items from the player's own inventory is not new loot.
+			return;
+		}
+		if (AllAndOnlyChestsChallenge.INSTANCE.isEnabled()) {
+			// Structure chests fill their container directly; no mob or entity may spawn items.
+			cir.setReturnValue(null);
 			return;
 		}
 		if ((Object) this instanceof LivingEntity living) {

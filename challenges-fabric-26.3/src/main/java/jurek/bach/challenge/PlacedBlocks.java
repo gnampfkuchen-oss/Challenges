@@ -2,6 +2,7 @@ package jurek.bach.challenge;
 
 import com.mojang.serialization.Codec;
 import jurek.bach.Challenges;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -64,7 +65,9 @@ public final class PlacedBlocks {
 	 */
 	public static void beginBlockDrops(Level level, BlockPos pos) {
 		boolean allowed;
-		if (!AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled()) {
+		if (AllAndOnlyChestsChallenge.INSTANCE.isEnabled()) {
+			allowed = false;
+		} else if (!AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled()) {
 			allowed = true;
 		} else {
 			allowed = level instanceof ServerLevel serverLevel && consumePlaced(serverLevel, pos);
@@ -88,6 +91,9 @@ public final class PlacedBlocks {
 
 	/** Whether block loot rolls inside the current dropResources call may produce items. */
 	public static boolean isBlockDropAllowed() {
+		if (AllAndOnlyChestsChallenge.INSTANCE.isEnabled()) {
+			return false;
+		}
 		if (!AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled()) {
 			return true;
 		}
@@ -100,6 +106,9 @@ public final class PlacedBlocks {
 	 * placed-block set for that position.
 	 */
 	public static boolean canPopResource(Level level, BlockPos pos) {
+		if (AllAndOnlyChestsChallenge.INSTANCE.isEnabled()) {
+			return false;
+		}
 		if (!AllAndOnlyMobDropsChallenge.INSTANCE.isEnabled()) {
 			return true;
 		}

@@ -6,7 +6,9 @@
 		"BlockDropsMixin",
 		"PlacedBlockMixin",
 		"LootTableMixin",
-		"EntityDropMixin"
+		"EntityDropMixin",
+		"RandomizableContainerMixin",
+		"ContainerEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -3,7 +3,9 @@ package jurek.bach;
 import jurek.bach.challenge.ChallengeConfig;
 import jurek.bach.challenge.ChallengeRegistry;
 import jurek.bach.challenge.ChallengesCommand;
+import jurek.bach.challenge.OpenedChests;
 import jurek.bach.challenge.PlacedBlocks;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import jurek.bach.network.ChallengeNetworking;
 import net.fabricmc.api.ModInitializer;
@@ -22,19 +24,32 @@ public class Challenges implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ChallengeRegistry.register(AllAndOnlyMobDropsChallenge.INSTANCE);
+		ChallengeRegistry.register(AllAndOnlyChestsChallenge.INSTANCE);
 		ChallengeConfig.load();
 		ChallengeNetworking.register();
 		CommandRegistrationCallback.EVENT.register(ChallengesCommand::register);
 
-		ServerTickEvents.END_SERVER_TICK.register(AllAndOnlyMobDropsChallenge.INSTANCE::tick);
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			AllAndOnlyMobDropsChallenge.INSTANCE.tick(server);
+			AllAndOnlyChestsChallenge.INSTANCE.tick(server);
+		});
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
 			PlacedBlocks.clear();
+			OpenedChests.clear();
 			AllAndOnlyMobDropsChallenge.INSTANCE.init(server);
+			AllAndOnlyChestsChallenge.INSTANCE.init(server);
 		});
-		ServerLifecycleEvents.SERVER_STARTED.register(AllAndOnlyMobDropsChallenge.INSTANCE::onServerStarted);
-		ServerLifecycleEvents.SERVER_STOPPING.register(server -> AllAndOnlyMobDropsChallenge.INSTANCE.stop());
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			AllAndOnlyMobDropsChallenge.INSTANCE.onServerStarted(server);
+			AllAndOnlyChestsChallenge.INSTANCE.onServerStarted(server);
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			AllAndOnlyMobDropsChallenge.INSTANCE.stop();
+			AllAndOnlyChestsChallenge.INSTANCE.stop();
+		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			AllAndOnlyMobDropsChallenge.INSTANCE.onPlayerJoin(handler.player);
+			AllAndOnlyChestsChallenge.INSTANCE.onPlayerJoin(handler.player);
 			ChallengeNetworking.sendState(handler.player);
 		});
 

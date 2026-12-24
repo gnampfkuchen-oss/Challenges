@@ -1,6 +1,7 @@
 package jurek.bach.network;
 
 import jurek.bach.challenge.ChallengeRegistry;
+import jurek.bach.challenge.chests.AllAndOnlyChestsChallenge;
 import jurek.bach.challenge.mobs.AllAndOnlyMobDropsChallenge;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -18,6 +19,7 @@ public final class ChallengeNetworking {
 		PayloadTypeRegistry.clientboundPlay().register(ChallengeMenuPayload.TYPE, ChallengeMenuPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ChallengeTogglePayload.TYPE, ChallengeTogglePayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(MobDropsStatePayload.TYPE, MobDropsStatePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(ChestLootStatePayload.TYPE, ChestLootStatePayload.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(ChallengeTogglePayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
@@ -38,6 +40,7 @@ public final class ChallengeNetworking {
 	public static void sendState(ServerPlayer player) {
 		ServerPlayNetworking.send(player, ChallengeMenuPayload.snapshot(false));
 		ServerPlayNetworking.send(player, mobDropsState());
+		ServerPlayNetworking.send(player, chestLootState());
 	}
 
 	/** Broadcast challenge state to every player on the server. */
@@ -47,9 +50,11 @@ public final class ChallengeNetworking {
 		}
 		ChallengeMenuPayload menu = ChallengeMenuPayload.snapshot(false);
 		MobDropsStatePayload mobDrops = mobDropsState();
+		ChestLootStatePayload chestLoot = chestLootState();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			ServerPlayNetworking.send(player, menu);
 			ServerPlayNetworking.send(player, mobDrops);
+			ServerPlayNetworking.send(player, chestLoot);
 		}
 	}
 
@@ -62,5 +67,18 @@ public final class ChallengeNetworking {
 				challenge.collectedDrops(),
 				challenge.completedCount(),
 				challenge.mobDrops().size());
+	}
+
+	private static ChestLootStatePayload chestLootState() {
+		AllAndOnlyChestsChallenge challenge = AllAndOnlyChestsChallenge.INSTANCE;
+		return new ChestLootStatePayload(
+				challenge.isEnabled(),
+				challenge.targetTable(),
+				challenge.requiredItems(),
+				challenge.collectedItems(),
+				challenge.totalCollected(),
+				challenge.totalItems(),
+				challenge.completedCount(),
+				challenge.chestLoot().size());
 	}
 }

@@ -1,5 +1,6 @@
 package jurek.bach.client;
 
+import jurek.bach.network.ChestLootStatePayload;
 import jurek.bach.network.ChallengeMenuPayload;
 import jurek.bach.network.ChallengeTogglePayload;
 import jurek.bach.network.MobDropsStatePayload;
@@ -15,6 +16,8 @@ public class ChallengesClient implements ClientModInitializer {
 	public static volatile ChallengeMenuPayload menuState = new ChallengeMenuPayload(false, List.of());
 	public static volatile MobDropsStatePayload mobDropsState = new MobDropsStatePayload(
 			false, "", List.of(), List.of(), 0, 0);
+	public static volatile ChestLootStatePayload chestLootState = new ChestLootStatePayload(
+			false, "", List.of(), List.of(), 0, 0, 0, 0);
 
 	@Override
 	public void onInitializeClient() {
@@ -40,6 +43,10 @@ public class ChallengesClient implements ClientModInitializer {
 
 		ClientPlayNetworking.registerGlobalReceiver(MobDropsStatePayload.TYPE, (payload, context) -> {
 			context.client().execute(() -> mobDropsState = payload);
+		});
+
+		ClientPlayNetworking.registerGlobalReceiver(ChestLootStatePayload.TYPE, (payload, context) -> {
+			context.client().execute(() -> chestLootState = payload);
 		});
 	}
 
